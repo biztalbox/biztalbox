@@ -499,7 +499,7 @@ export default function SEOPageLayout({ data, settings, countyList, breadcrumbs 
 
             {/* ── FAQs ─────────────────────────────────────────────── */}
             {hasFaqs && (
-              <div className="fq-faq-area fq-faq-bdr">
+              <div className="fq-faq-area fq-faq-bdr pt-100">
                 <div className="container">
                   <div className="row flex-column-reverse flex-lg-row">
                     <div className="col-xl-8 col-lg-8">
