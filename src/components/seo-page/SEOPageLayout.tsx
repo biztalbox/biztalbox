@@ -168,7 +168,6 @@ export default function SEOPageLayout({ data, settings, countyList, breadcrumbs 
   const hasWhyChoose = Boolean(data.why_choose_title || data.why_choose_items?.length);
   const hasHowWeWork = Boolean(data.how_we_work_title || data.how_we_work_steps?.length);
   const hasServicesOffered = Boolean(data.services_offered_title || data.services_offered_items?.length);
-  const hasPricing = Boolean(data.pricing_heading || data.pricing_content);
   const hasConclusion = Boolean(data.conclusion_heading || data.conclusion_content);
   const hasFaqs = Boolean(data.faqs?.length);
 
@@ -497,26 +496,6 @@ export default function SEOPageLayout({ data, settings, countyList, breadcrumbs 
               phone={phone}
               email={email}
             />
-
-            {/* ── Pricing (above FAQs) ──────────────────────────────── */}
-            {hasPricing && (
-              <div className="tp-about-4-area pt-100 pb-110 p-relative">
-                <div className="container">
-                  <div className="row">
-                    <div className="col-xl-12">
-                      {data.pricing_heading && (
-                        <h2 className="tp-about-4-title mb-30">{data.pricing_heading}</h2>
-                      )}
-                      {data.pricing_content && (
-                        <div className="tp-about-4-content-wrap">
-                          <SafeHtml html={data.pricing_content} className="cms-rich-content" />
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )}
 
             {/* ── FAQs ─────────────────────────────────────────────── */}
             {hasFaqs && (
