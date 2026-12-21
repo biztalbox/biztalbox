@@ -208,7 +208,7 @@ const SidebarCta = () => {
                                         <Form.Control
                                             type="tel"
                                             name="phone"
-                                            maxLength={15}
+                                            maxLength={20}
                                             className={styles.control}
                                             placeholder='Phone Number'
                                         />

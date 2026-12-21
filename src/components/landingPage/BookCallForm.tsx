@@ -299,7 +299,7 @@ const BookCallForm = () => {
                         <Form.Control
                           type="tel"
                           name="phone"
-                          maxLength={15}
+                          maxLength={20}
                           style={{
                             backgroundColor: "transparent",
                             borderColor: "#EAEAEB",
