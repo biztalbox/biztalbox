@@ -9,6 +9,8 @@ frontend:
         - yarn install --frozen-lockfile
     build:
       commands:
+        # Amplify console env vars only exist at build time; SSR API routes read them from .env.production
+        - env | grep -E '^(GMAIL_|MAILCHIMP_|CALENDLY_|CMS_|EMAIL_SERVICE)' >> .env.production || true
         - yarn build
   artifacts:
     # Required for Next.js SSR / SSG on Amplify Hosting compute
