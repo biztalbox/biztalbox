@@ -1,6 +1,9 @@
 import nodemailer from 'nodemailer';    
 import { NextResponse, NextRequest } from 'next/server';
 
+const GMAIL_USER = process.env.GMAIL_USER as string;
+const GMAIL_PASS = process.env.GMAIL_PASS as string;
+
 export async function POST(req: NextRequest) {
     try {
         const { 
@@ -27,8 +30,8 @@ export async function POST(req: NextRequest) {
         const transporter = nodemailer.createTransport({
             service: 'gmail',
             auth: {
-                user: 'info@biztalbox.com',
-                pass: 'rwdp cubk cmkq iozt',
+                user: GMAIL_USER,
+                pass: GMAIL_PASS,
             },
         });
 
