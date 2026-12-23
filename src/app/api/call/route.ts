@@ -1,6 +1,9 @@
 import nodemailer from 'nodemailer';    
 import { NextResponse, NextRequest } from 'next/server';
 
+const GMAIL_USER = process.env.GMAIL_USER as string;
+const GMAIL_PASS = process.env.GMAIL_PASS as string;
+
 export async function POST(req: NextRequest) {
     try {
         const { 
@@ -24,11 +27,20 @@ export async function POST(req: NextRequest) {
             throw new Error('Valid email address is required');
         }
 
+        // Optional; any country. E.164 allows at most 15 digits including the country code.
+        if (phone) {
+            const formatted = String(phone).trim();
+            const digits = formatted.replace(/\D/g, '');
+            if (!/^\+?[\d\s().-]+$/.test(formatted) || digits.length < 7 || digits.length > 15) {
+                throw new Error('Please enter a valid phone number with country code');
+            }
+        }
+
         const transporter = nodemailer.createTransport({
             service: 'gmail',
             auth: {
-                user: 'info@biztalbox.com',
-                pass: 'rwdp cubk cmkq iozt',
+                user: GMAIL_USER,
+                pass: GMAIL_PASS,
             },
         });
 
